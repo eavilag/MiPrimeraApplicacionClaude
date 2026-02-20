@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1><%= group.name %></h1>
+  <% if (group.budget || group.event_date) { %>
+    <div class="meta">
+      <% if (group.budget) { %><span>Presupuesto: <strong><%= group.budget %></strong></span><% } %>
+      <% if (group.event_date) { %><span>Fecha: <strong><%= new Date(group.event_date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></strong></span><% } %>
+    </div>
+  <% } %>
+</div>
+
+<% if (group.draw_completed) { %>
+  <div class="alert alert--info">
+    <svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clip-rule="evenodd"/></svg>
+    <p>El sorteo ya se ha realizado. No es posible unirse a este grupo.</p>
+  </div>
+<% } %>
+
+<div class="grid grid--2">
+  <% if (!group.draw_completed) { %>
+    <div class="card">
+      <h2>Soy nuevo</h2>
+      <p class="dim">Regístrate para participar en el intercambio de regalos.</p>
+      <a href="/grupo/<%= group.id %>/unirse" class="btn btn--primary btn--block">Unirme al grupo</a>
+    </div>
+  <% } %>
+
+  <div class="card">
+    <h2>Ya estoy registrado</h2>
+    <p class="dim">Accede con tu nombre y PIN para ver tu panel.</p>
+    <a href="/grupo/<%= group.id %>/acceder" class="btn btn--primary btn--block">Acceder</a>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

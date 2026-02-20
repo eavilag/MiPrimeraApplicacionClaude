@@ -1,0 +1,45 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Tu amigo invisible</h1>
+  <p class="dim">Grupo: <strong><%= group.name %></strong></p>
+</div>
+
+<div class="card card--accent reveal-card">
+  <p class="reveal-card__label">Tienes que hacerle un regalo a:</p>
+  <p class="reveal-card__name"><%= assignedTo.name %></p>
+  <% if (group.budget || group.event_date) { %>
+    <div class="meta meta--center">
+      <% if (group.budget) { %><span>Presupuesto: <strong><%= group.budget %></strong></span><% } %>
+      <% if (group.event_date) { %><span>Fecha: <strong><%= new Date(group.event_date + 'T12:00:00').toLocaleDateString('es-ES', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' }) %></strong></span><% } %>
+    </div>
+  <% } %>
+</div>
+
+<% if (assignedWishes.length > 0) { %>
+  <div class="card">
+    <h2>Lo que le gustaria recibir a <%= assignedTo.name %></h2>
+    <ul class="wishes">
+      <% assignedWishes.forEach(function(wish) { %>
+        <li class="wish wish--readonly">
+          <div class="wish__body">
+            <strong class="wish__text"><%= wish.description %></strong>
+            <% if (wish.url) { %>
+              <a href="<%= wish.url %>" target="_blank" rel="noopener noreferrer" class="wish__link">Ver producto &rarr;</a>
+            <% } %>
+          </div>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+<% } else { %>
+  <div class="card">
+    <p class="empty"><%= assignedTo.name %> no ha anadido ninguna idea de regalo. Sorprendele!</p>
+  </div>
+<% } %>
+
+<div class="actions actions--end">
+  <a href="/grupo/<%= group.id %>/mi-panel" class="btn btn--ghost">Volver a mi panel</a>
+</div>
+
+<%- include('partials/footer') %>

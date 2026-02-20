@@ -1,0 +1,40 @@
+<%- include('partials/header') %>
+
+<section class="hero">
+  <h1 class="hero__title">Amigo Invisible</h1>
+  <p class="hero__sub">Organiza tu intercambio de regalos de forma sencilla y divertida.</p>
+</section>
+
+<div class="grid grid--2">
+  <div class="card">
+    <h2>Crear un grupo nuevo</h2>
+    <p class="dim">Eres el organizador. Crea un grupo y comparte el código con los participantes.</p>
+    <a href="/grupo/nuevo" class="btn btn--primary btn--block">Crear grupo</a>
+  </div>
+
+  <div class="card">
+    <h2>Tengo un código</h2>
+    <p class="dim">Te han dado un código de grupo. Introdúcelo para unirte o acceder.</p>
+    <form action="/entrar" method="POST">
+      <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+      <div class="field">
+        <label for="groupCode">Código del grupo</label>
+        <input type="text" id="groupCode" name="groupCode" placeholder="ABCD-1234" required maxlength="9" autocomplete="off" class="input--code">
+      </div>
+      <button type="submit" class="btn btn--primary btn--block">Ir al grupo</button>
+    </form>
+  </div>
+</div>
+
+<section class="card card--subtle">
+  <h2>¿Cómo funciona?</h2>
+  <ol class="steps">
+    <li>El organizador <strong>crea un grupo</strong> y recibe un código</li>
+    <li>Los participantes <strong>se unen</strong> con el código y eligen un PIN</li>
+    <li>Cada persona <strong>añade ideas de regalo</strong> que le gustarían</li>
+    <li>El organizador <strong>realiza el sorteo</strong></li>
+    <li>Cada participante <strong>descubre</strong> a quién le toca regalar</li>
+  </ol>
+</section>
+
+<%- include('partials/footer') %>

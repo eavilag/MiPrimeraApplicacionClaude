@@ -1,0 +1,43 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Crear un nuevo grupo</h1>
+  <p class="dim">Rellena los datos para crear tu grupo de Amigo Invisible.</p>
+</div>
+
+<div class="card">
+  <% if (error) { %>
+    <div class="alert alert--err" role="alert">
+      <svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <p><%= error %></p>
+    </div>
+  <% } %>
+
+  <form action="/grupo/nuevo" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="field">
+      <label for="name">Nombre del grupo <span class="required">*</span></label>
+      <input type="text" id="name" name="name" placeholder="Navidad Familia 2026" required maxlength="100" minlength="3" value="<%= values.name || '' %>">
+      <small class="hint">Elige un nombre descriptivo para tu grupo</small>
+    </div>
+
+    <div class="field">
+      <label for="budget">Presupuesto sugerido <span class="optional">(opcional)</span></label>
+      <input type="text" id="budget" name="budget" placeholder="20 euros" maxlength="50" value="<%= values.budget || '' %>">
+      <small class="hint">Indica un presupuesto orientativo</small>
+    </div>
+
+    <div class="field">
+      <label for="eventDate">Fecha del evento <span class="optional">(opcional)</span></label>
+      <input type="date" id="eventDate" name="eventDate" value="<%= values.eventDate || '' %>">
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn--primary">Crear grupo</button>
+      <a href="/" class="btn btn--ghost">Cancelar</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>

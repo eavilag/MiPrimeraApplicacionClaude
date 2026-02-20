@@ -1,0 +1,11 @@
+<%- include('partials/header') %>
+
+<section class="section--center">
+  <div class="card">
+    <h1><%= title %></h1>
+    <p class="dim"><%= message %></p>
+    <a href="<%= typeof backUrl !== 'undefined' ? backUrl : '/' %>" class="btn btn--primary">Volver al inicio</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

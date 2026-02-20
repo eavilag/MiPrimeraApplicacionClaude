@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="page-head">
+  <h1>Acceder al grupo</h1>
+  <p class="dim">Grupo: <strong><%= group.name %></strong></p>
+</div>
+
+<div class="card">
+  <% if (error) { %>
+    <div class="alert alert--err" role="alert">
+      <svg class="alert__icon" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+      <p><%= error %></p>
+    </div>
+  <% } %>
+
+  <form action="/grupo/<%= group.id %>/acceder" method="POST">
+    <input type="hidden" name="_csrf" value="<%= csrfToken %>">
+
+    <div class="field">
+      <label for="name">Tu nombre</label>
+      <input type="text" id="name" name="name" placeholder="Maria Garcia" required maxlength="50">
+    </div>
+
+    <div class="field">
+      <label for="pin">Tu PIN de 4 cifras</label>
+      <input type="password" id="pin" name="pin" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" required placeholder="Tu PIN" autocomplete="current-password">
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn--primary">Acceder</button>
+      <a href="/grupo/<%= group.id %>" class="btn btn--ghost">Volver</a>
+    </div>
+  </form>
+</div>
+
+<%- include('partials/footer') %>
